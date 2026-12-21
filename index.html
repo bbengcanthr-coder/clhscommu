@@ -1153,11 +1153,11 @@ html.intro-on,html.intro-on body{overflow:hidden!important}
   // music: play right away; if the browser blocks sound, start it on the first touch, click or key press, in step with the animation
   function unlock(e){
     if(audioOn||closed)return;if(e&&e.target&&e.target.closest&&e.target.closest('#cl-skip,#cl-enter'))return;
-    var mt=(performance.now()-t0)/1000;if(mt>20.5)return;
+    var mt=(performance.now()-t0)/1000;if(mt>20.5)mt=0;
     try{aud.currentTime=mt}catch(e){}
     var p=aud.play();if(p&&p.then)p.then(function(){audioOn=true;off()},function(){});else{audioOn=true;off()}
   }
-  var EV=['pointerdown','touchstart','keydown','wheel','click'];
+  var EV=['pointerdown','touchstart','touchend','keydown','wheel','click'];
   function on(){EV.forEach(function(e){addEventListener(e,unlock,{capture:true,passive:true})})}
   function off(){EV.forEach(function(e){removeEventListener(e,unlock,{capture:true})})}
   requestAnimationFrame(function(){root.classList.add('in');veil.classList.add('in')});
