@@ -3209,7 +3209,7 @@ document.querySelectorAll('img[data-img]').forEach(function(i){i.src=IMG[i.getAt
       var x=X(),G=TT.grades[g],C=G.classes[c-1],wrap=el('div','ttblock');
       var h=el('div','tthead');h.appendChild(el('h3',null,x.cls(g,c)));
       var dl=el('dl');
-      [[x.hr,nm(C.homeroom)+' · '+sn(C.hrsubj,true)],[x.room,x.bld(C.room,C.floor.replace('F',''))],[x.stu,x.ppl(C.boys,C.girls)]].forEach(function(p){var d=el('div');d.appendChild(el('dt',null,p[0]));d.appendChild(el('dd',null,p[1]));dl.appendChild(d)});
+      [[x.hr,nm(C.homeroom)+' · '+sn(C.hrsubj,true)],[x.room,x.bld(C.room,C.floor.replace('F',''))]].forEach(function(p){var d=el('div');d.appendChild(el('dt',null,p[0]));d.appendChild(el('dd',null,p[1]));dl.appendChild(d)});
       h.appendChild(dl);wrap.appendChild(h);
       wrap.appendChild(el('p','swipe',x.swipe));var tw=el('div','tw'),tb=el('table','tt2'),th=el('thead'),tr=el('tr');
       tr.appendChild(el('th',null,x.per));x.days.forEach(function(d){tr.appendChild(el('th',null,d))});th.appendChild(tr);tb.appendChild(th);
